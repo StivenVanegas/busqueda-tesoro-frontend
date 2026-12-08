@@ -1,0 +1,31 @@
+<section class="tarjeta">
+  <h2>¡Bienvenido, explorador!</h2>
+  <p>
+    Recorre el mundo de Minecraft y encuentra las palabras clave escondidas. Cada una te revelará la
+    siguiente pista.
+  </p>
+
+  <form [formGroup]="formulario" (ngSubmit)="ingresar()">
+    <label for="nombre">Tu nombre de Minecraft</label>
+    <input
+      id="nombre"
+      formControlName="nombre"
+      autocomplete="username"
+      autocapitalize="off"
+      spellcheck="false"
+      maxlength="16"
+      placeholder="Steve"
+    />
+    @if (formulario.controls.nombre.touched && formulario.controls.nombre.invalid) {
+      <p class="error">
+        Un nombre de Minecraft tiene de 3 a 16 caracteres: letras, números o guion bajo.
+      </p>
+    }
+    @if (error(); as mensaje) {
+      <p class="error" role="alert">{{ mensaje }}</p>
+    }
+    <button type="submit" [disabled]="cargando()">
+      {{ cargando() ? 'Validando…' : 'Comenzar' }}
+    </button>
+  </form>
+</section>

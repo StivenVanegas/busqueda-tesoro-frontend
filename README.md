@@ -17,7 +17,17 @@ En desarrollo, `proxy.conf.json` redirige `/api/**` a `http://localhost:8080`, a
 el frontend llama a rutas relativas (`/api/...`) y no hay problemas de CORS.
 El pie de página muestra si el backend está conectado.
 
+## Flujo
+
+1. **`/ingresar`**: el jugador escribe su nombre de Minecraft. El backend lo valida con Mojang.
+   El jugador (UUID y nombre) queda guardado en el navegador (`localStorage`), así que no
+   tiene que volver a escribirlo. No hay contraseñas: "No soy yo" permite cambiar de jugador.
+2. **`/`**: muestra la pista actual, el progreso (X / N pistas) y el campo para la siguiente
+   palabra clave. Las pistas anteriores quedan en un historial desplegable.
+
 ## Estructura (`src/app`)
 
-- `core` – servicios compartidos (llamadas al backend)
-- `pages` – páginas enrutadas (`inicio`)
+- `core` – API del backend, sesión del jugador, guards de rutas, modelos y manejo de errores
+- `pages/ingresar` – ingreso con el nombre de Minecraft
+- `pages/inicio` – la búsqueda: pista actual, progreso y palabras clave
+- `pages/_formularios.scss` – estilos compartidos de tarjetas y formularios

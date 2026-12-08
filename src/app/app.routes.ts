@@ -1,10 +1,18 @@
 import { Routes } from '@angular/router';
+import { requiereJugador, sinJugador } from './core/guards';
 
 export const routes: Routes = [
   {
     path: '',
     title: 'Búsqueda del Tesoro',
+    canActivate: [requiereJugador],
     loadComponent: () => import('./pages/inicio/inicio').then((m) => m.Inicio),
+  },
+  {
+    path: 'ingresar',
+    title: 'Ingresar · Búsqueda del Tesoro',
+    canActivate: [sinJugador],
+    loadComponent: () => import('./pages/ingresar/ingresar').then((m) => m.Ingresar),
   },
   { path: '**', redirectTo: '' },
 ];

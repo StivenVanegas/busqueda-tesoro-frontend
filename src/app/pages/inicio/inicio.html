@@ -1,7 +1,75 @@
-<section class="tarjeta">
-  <h2>¡Bienvenido, explorador!</h2>
-  <p>
-    Recorre el mundo de Minecraft y encuentra las palabras clave escondidas.
-    Pronto podrás ingresarlas aquí para descubrir la siguiente pista.
-  </p>
-</section>
+@if (jugador(); as j) {
+  <section class="tarjeta">
+    <header class="jugador">
+      <img
+        [src]="'https://mc-heads.net/avatar/' + j.uuid + '/48'"
+        [alt]="'Cabeza de ' + j.nombre"
+        width="48"
+        height="48"
+      />
+      <div>
+        <strong>{{ j.nombre }}</strong>
+        <button type="button" class="enlace" (click)="cambiarJugador()">No soy yo</button>
+      </div>
+    </header>
+
+    @if (progreso(); as p) {
+      <div
+        class="progreso"
+        [attr.aria-label]="'Progreso: ' + p.pistas.length + ' de ' + p.totalPistas"
+      >
+        <div class="barra"><div class="relleno" [style.width.%]="porcentaje()"></div></div>
+        <span>{{ p.pistas.length }} / {{ p.totalPistas }} pistas</span>
+      </div>
+
+      @if (pistaActual(); as pista) {
+        <article class="mensaje actual" [class.final]="p.completada">
+          <h2>{{ p.completada ? '¡Completaste la búsqueda!' : 'Pista ' + pista.orden }}</h2>
+          <p>{{ pista.mensaje }}</p>
+        </article>
+      } @else {
+        <p class="intro">
+          Todavía no has desbloqueado ninguna pista. Explora el mundo y escribe aquí la primera
+          palabra clave que encuentres.
+        </p>
+      }
+
+      @if (aviso(); as a) {
+        <p class="aviso" [class]="a.tipo" role="status">{{ a.mensaje }}</p>
+      }
+
+      @if (!p.completada) {
+        <form [formGroup]="formulario" (ngSubmit)="enviar()">
+          <label for="palabraClave">Palabra clave</label>
+          <input
+            id="palabraClave"
+            formControlName="palabraClave"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="100"
+          />
+          <button type="submit" [disabled]="enviando() || formulario.invalid">
+            {{ enviando() ? 'Comprobando…' : 'Desbloquear' }}
+          </button>
+        </form>
+      }
+
+      @if (anteriores().length > 0) {
+        <details class="historial">
+          <summary>Pistas anteriores ({{ anteriores().length }})</summary>
+          @for (pista of anteriores(); track pista.orden) {
+            <article class="mensaje">
+              <h3>Pista {{ pista.orden }}</h3>
+              <p>{{ pista.mensaje }}</p>
+              <small>{{ pista.desbloqueadaEn | date: 'd MMM, HH:mm' }}</small>
+            </article>
+          }
+        </details>
+      }
+    } @else if (aviso(); as a) {
+      <p class="aviso" [class]="a.tipo" role="status">{{ a.mensaje }}</p>
+    } @else {
+      <p>Cargando tu progreso…</p>
+    }
+  </section>
+}
