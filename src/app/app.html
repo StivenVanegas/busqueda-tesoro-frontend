@@ -1,17 +1,57 @@
 <header class="encabezado">
   <h1>Búsqueda del Tesoro</h1>
+
+  @let s = servidor();
+  @switch (s.tipo) {
+    @case ('servidor') {
+      @if (s.estado.configurado) {
+        <section class="servidor" [class.apagado]="!s.estado.enLinea" role="status">
+          @if (s.estado.icono) {
+            <img class="icono" [src]="s.estado.icono" alt="" width="64" height="64" />
+          } @else {
+            <div class="icono sin-icono" aria-hidden="true"></div>
+          }
+          <div class="info">
+            <div class="fila">
+              <strong class="nombre">{{ s.estado.nombre ?? 'Servidor de Minecraft' }}</strong>
+              @if (s.estado.enLinea) {
+                <span class="jugadores en-linea">
+                  {{ s.estado.jugadoresConectados }}/{{ s.estado.jugadoresMaximo }}
+                  <span class="etiqueta">jugadores</span>
+                </span>
+              } @else {
+                <span class="jugadores">Fuera de línea</span>
+              }
+            </div>
+            @if (s.estado.enLinea && s.estado.descripcion.length > 0) {
+              <p class="motd" [attr.aria-label]="s.estado.descripcionTexto">
+                @for (segmento of s.estado.descripcion; track $index) {
+                  <span
+                    [style.color]="segmento.color"
+                    [class.negrita]="segmento.negrita"
+                    [class.cursiva]="segmento.cursiva"
+                    [class.subrayado]="segmento.subrayado"
+                    [class.tachado]="segmento.tachado"
+                    >{{ segmento.texto }}</span
+                  >
+                }
+              </p>
+            } @else if (!s.estado.enLinea) {
+              <p class="motd">El servidor está apagado en este momento.</p>
+            }
+          </div>
+        </section>
+      }
+    }
+    @case ('sin-pagina') {
+      <p class="aviso-conexion" role="status">Sin conexión con la página</p>
+    }
+    @default {
+      <p class="aviso-conexion">Consultando servidor…</p>
+    }
+  }
 </header>
 
 <main class="contenido">
   <router-outlet />
 </main>
-
-<footer class="pie">
-  <span class="estado" [class]="estadoBackend()">
-    @switch (estadoBackend()) {
-      @case ('conectado') { Servidor conectado }
-      @case ('sin-conexion') { Sin conexión con el servidor }
-      @default { Conectando… }
-    }
-  </span>
-</footer>

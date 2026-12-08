@@ -15,7 +15,8 @@ npm run build                  # compila a dist/frontend
 
 En desarrollo, `proxy.conf.json` redirige `/api/**` a `http://localhost:8080`, así que
 el frontend llama a rutas relativas (`/api/...`) y no hay problemas de CORS.
-El pie de página muestra si el backend está conectado.
+El encabezado muestra el servidor de Minecraft al estilo de la lista de multijugador del juego:
+ícono, nombre, descripción con colores y jugadores conectados. Se actualiza cada minuto.
 
 ## Flujo
 

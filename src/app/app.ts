@@ -1,10 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
-import { catchError, map, of } from 'rxjs';
-import { StatusService } from './core/status.service';
-
-type EstadoBackend = 'conectando' | 'conectado' | 'sin-conexion';
+import { EstadoVisible, ServidorService } from './core/servidor.service';
 
 @Component({
   selector: 'app-root',
@@ -13,13 +10,7 @@ type EstadoBackend = 'conectando' | 'conectado' | 'sin-conexion';
   styleUrl: './app.scss',
 })
 export class App {
-  private readonly statusService = inject(StatusService);
-
-  protected readonly estadoBackend = toSignal(
-    this.statusService.getStatus().pipe(
-      map((): EstadoBackend => 'conectado'),
-      catchError(() => of<EstadoBackend>('sin-conexion')),
-    ),
-    { initialValue: 'conectando' as EstadoBackend },
-  );
+  protected readonly servidor = toSignal(inject(ServidorService).estadoPeriodico(), {
+    initialValue: { tipo: 'consultando' } as EstadoVisible,
+  });
 }

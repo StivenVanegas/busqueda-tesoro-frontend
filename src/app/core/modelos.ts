@@ -34,3 +34,32 @@ export type CodigoError =
   | 'MINECRAFT_NO_DISPONIBLE'
   | 'DATOS_INVALIDOS'
   | 'CONFLICTO';
+
+/** Trozo de la descripción del servidor con un mismo estilo. */
+export interface SegmentoTexto {
+  texto: string;
+  /** Color CSS (#RRGGBB) o null para el color por defecto */
+  color: string | null;
+  negrita: boolean;
+  cursiva: boolean;
+  subrayado: boolean;
+  tachado: boolean;
+}
+
+/** Estado del servidor de Minecraft del evento. */
+export interface EstadoServidor {
+  /** false si el backend no tiene configurada la dirección del servidor */
+  configurado: boolean;
+  enLinea: boolean;
+  nombre: string | null;
+  jugadoresConectados: number | null;
+  jugadoresMaximo: number | null;
+  version: string | null;
+  latenciaMs: number | null;
+  /** Descripción del servidor (MOTD) con sus colores */
+  descripcion: SegmentoTexto[];
+  descripcionTexto: string | null;
+  /** Ícono del servidor como data URI PNG */
+  icono: string | null;
+  consultadoEn: string;
+}
