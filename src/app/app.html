@@ -1,0 +1,17 @@
+<header class="encabezado">
+  <h1>Búsqueda del Tesoro</h1>
+</header>
+
+<main class="contenido">
+  <router-outlet />
+</main>
+
+<footer class="pie">
+  <span class="estado" [class]="estadoBackend()">
+    @switch (estadoBackend()) {
+      @case ('conectado') { Servidor conectado }
+      @case ('sin-conexion') { Sin conexión con el servidor }
+      @default { Conectando… }
+    }
+  </span>
+</footer>
