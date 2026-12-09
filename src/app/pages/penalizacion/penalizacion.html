@@ -1,0 +1,95 @@
+<section class="tarjeta">
+  @let c = consulta();
+  <header class="titulo">
+    <h2>Penalización</h2>
+    @if (c.tipo === 'ok') {
+      <p>
+        Quien falle {{ c.valor.maxErrores }} palabras clave seguidas no podrá escribir otra durante
+        {{ duracion(c.valor.duracionMinutos) }}. Los errores vuelven a cero al desbloquear una
+        pista.
+      </p>
+    }
+  </header>
+
+  @switch (c.tipo) {
+    @case ('ok') {
+      <h3>Penalizados ahora</h3>
+      @if (penalizados().length === 0) {
+        <p class="vacio">Nadie está penalizado en este momento.</p>
+      } @else {
+        <ul class="lista">
+          @for (p of penalizados(); track p.uuid) {
+            <li class="fila penalizado" [class.yo]="p.uuid === jugador()?.uuid">
+              <img
+                [src]="'https://mc-heads.net/avatar/' + p.uuid + '/32'"
+                [alt]="'Cabeza de ' + p.nombre"
+                width="32"
+                height="32"
+              />
+              <div class="nombre">
+                <strong>{{ p.nombre }}</strong>
+                <small>
+                  {{
+                    p.penalizaciones === 1 ? '1 penalización' : p.penalizaciones + ' penalizaciones'
+                  }}
+                </small>
+              </div>
+              <div class="detalle">
+                <strong class="cuenta">{{ p.restante }}</strong>
+                <small>hasta las {{ p.penalizadoHasta | date: 'HH:mm' }}</small>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+
+      <h3>Con errores</h3>
+      @if (c.valor.conErrores.length === 0) {
+        <p class="vacio">Nadie tiene palabras erradas pendientes.</p>
+      } @else {
+        <ul class="lista">
+          @for (j of c.valor.conErrores; track j.uuid) {
+            <li class="fila" [class.yo]="j.uuid === jugador()?.uuid">
+              <img
+                [src]="'https://mc-heads.net/avatar/' + j.uuid + '/32'"
+                [alt]="'Cabeza de ' + j.nombre"
+                width="32"
+                height="32"
+              />
+              <div class="nombre">
+                <strong>{{ j.nombre }}</strong>
+                @if (j.penalizaciones > 0) {
+                  <small>
+                    {{
+                      j.penalizaciones === 1
+                        ? '1 penalización'
+                        : j.penalizaciones + ' penalizaciones'
+                    }}
+                    antes
+                  </small>
+                }
+              </div>
+              <div
+                class="detalle errores"
+                [attr.aria-label]="j.errores + ' de ' + c.valor.maxErrores + ' errores'"
+              >
+                <span class="bloques" aria-hidden="true">
+                  @for (fallado of bloques(j.errores, c.valor.maxErrores); track $index) {
+                    <span class="bloque" [class.fallado]="fallado"></span>
+                  }
+                </span>
+                <small>{{ j.errores }} / {{ c.valor.maxErrores }} errores</small>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    }
+    @case ('error') {
+      <p class="vacio">No se pudieron cargar las penalizaciones. Intenta de nuevo en un momento.</p>
+    }
+    @default {
+      <p class="vacio">Cargando penalizaciones…</p>
+    }
+  }
+</section>

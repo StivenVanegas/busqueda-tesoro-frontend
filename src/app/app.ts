@@ -17,6 +17,7 @@ export class App {
   protected readonly pestanas = [
     { seccion: 'busqueda', nombre: 'Búsqueda', ruta: '/' },
     { seccion: 'ranking', nombre: 'Ranking', ruta: '/ranking' },
+    { seccion: 'penalizacion', nombre: 'Penalización', ruta: '/penalizacion' },
     { seccion: 'reglas', nombre: 'Reglas', ruta: '/reglas' },
   ] as const;
 
@@ -32,6 +33,7 @@ export class App {
   protected readonly seccion = computed(() => {
     const url = this.url();
     if (url.startsWith('/ranking')) return 'ranking';
+    if (url.startsWith('/penalizacion')) return 'penalizacion';
     if (url.startsWith('/reglas')) return 'reglas';
     return 'busqueda';
   });

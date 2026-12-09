@@ -1,0 +1,111 @@
+@use '../formularios';
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.tarjeta {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.titulo {
+  margin-bottom: 1.25rem;
+  text-align: center;
+
+  p {
+    margin: 0.25rem 0 0;
+    color: var(--color-gris);
+  }
+}
+
+h3 {
+  margin: 1.5rem 0 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--color-borde);
+}
+
+.vacio {
+  color: var(--color-gris);
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--color-fondo);
+  border-left: 6px solid var(--color-oro);
+
+  &.penalizado {
+    border-left-color: #d33a2c;
+  }
+
+  &.yo {
+    outline: 2px dashed var(--color-oro);
+    outline-offset: 2px;
+  }
+
+  img {
+    flex-shrink: 0;
+    image-rendering: pixelated;
+    border: 2px solid var(--color-borde);
+  }
+
+  small {
+    color: var(--color-gris);
+  }
+}
+
+.nombre {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+
+  strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.detalle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.cuenta {
+  font-variant-numeric: tabular-nums;
+  color: #ff8a80;
+}
+
+.bloques {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 0.2rem;
+}
+
+.bloque {
+  width: 0.9rem;
+  height: 0.9rem;
+  background: var(--color-fondo);
+  border: 2px solid var(--color-borde);
+
+  &.fallado {
+    background: #d33a2c;
+    border-color: #8e2219;
+  }
+}

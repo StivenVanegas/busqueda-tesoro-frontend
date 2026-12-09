@@ -20,6 +20,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/ranking/ranking').then((m) => m.Ranking),
   },
   {
+    path: 'penalizacion',
+    title: 'Penalización · Búsqueda del Tesoro',
+    loadComponent: () => import('./pages/penalizacion/penalizacion').then((m) => m.Penalizacion),
+  },
+  {
     path: 'reglas',
     title: 'Reglas · Búsqueda del Tesoro',
     loadComponent: () => import('./pages/reglas/reglas').then((m) => m.Reglas),

@@ -38,7 +38,18 @@
         <p class="aviso" [class]="a.tipo" role="status">{{ a.mensaje }}</p>
       }
 
-      @if (!p.completada) {
+      @if (p.completada) {
+        <!-- Búsqueda terminada: ya no hay palabras que escribir -->
+      } @else if (penalizado()) {
+        <div class="penalizacion" role="timer">
+          <h3>Estás penalizado</h3>
+          <p>
+            Fallaste {{ p.maxErrores }} palabras clave seguidas. Podrás volver a escribir en
+            <strong class="cuenta">{{ restante() }}</strong>
+          </p>
+          <small>Hasta el {{ p.penalizadoHasta | date: "d 'de' MMMM, HH:mm" }}</small>
+        </div>
+      } @else {
         <form [formGroup]="formulario" (ngSubmit)="enviar()">
           <label for="palabraClave">Palabra clave</label>
           <input
@@ -52,6 +63,26 @@
             {{ enviando() ? 'Comprobando…' : 'Desbloquear' }}
           </button>
         </form>
+        <div
+          class="intentos"
+          [class.ultimo]="intentosRestantes() === 1"
+          [attr.aria-label]="'Intentos restantes: ' + intentosRestantes() + ' de ' + p.maxErrores"
+        >
+          <span class="bloques" aria-hidden="true">
+            @for (disponible of bloquesIntentos(); track $index) {
+              <span class="bloque" [class.usado]="!disponible"></span>
+            }
+          </span>
+          <span>
+            @if (intentosRestantes() === p.maxErrores) {
+              {{ p.maxErrores }} intentos antes de una penalización
+            } @else if (intentosRestantes() === 1) {
+              ¡Cuidado! Te queda 1 intento antes de la penalización
+            } @else {
+              Te quedan {{ intentosRestantes() }} de {{ p.maxErrores }} intentos
+            }
+          </span>
+        </div>
       }
 
       @if (anteriores().length > 0) {

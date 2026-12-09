@@ -12,16 +12,26 @@ const pista1 = {
   mensaje: 'Ve al faro del norte.',
   desbloqueadaEn: '2026-12-08T20:00:00Z',
 };
-const progreso = (pistas = [pista1], completada = false): Progreso => ({
+const progreso = (
+  pistas = [pista1],
+  completada = false,
+  extra: Partial<Progreso> = {},
+): Progreso => ({
   uuid: 'u-1',
   nombre: 'Steve',
   totalPistas: 3,
   completada,
   pistas,
+  errores: 0,
+  maxErrores: 3,
+  penalizadoHasta: null,
+  ...extra,
 });
 
 describe('Inicio', () => {
   let http: HttpTestingController;
+
+  afterEach(() => vi.useRealTimers());
 
   beforeEach(() => {
     localStorage.clear();
@@ -75,20 +85,78 @@ describe('Inicio', () => {
     expect(el.querySelector('.historial summary')?.textContent).toContain('(1)');
   });
 
-  it('avisa cuando la palabra es incorrecta', async () => {
+  it('muestra los intentos que quedan antes de la penalización', async () => {
+    const el = (await abrir(progreso())).nativeElement as HTMLElement;
+    expect(el.querySelector('.intentos')?.textContent).toContain('3 intentos antes');
+    expect(el.querySelectorAll('.intentos .bloque').length).toBe(3);
+    expect(el.querySelectorAll('.intentos .bloque.usado').length).toBe(0);
+  });
+
+  it('avisa cuando la palabra es incorrecta y descuenta un intento', async () => {
     const fixture = await abrir(progreso());
     await enviarPalabra(fixture, 'zombie');
-    http
-      .expectOne('/api/jugadores/u-1/palabras-clave')
-      .flush(
-        { codigo: 'PALABRA_INCORRECTA', detail: 'Esa no es la palabra clave de tu pista actual.' },
-        { status: 422, statusText: 'Unprocessable Content' },
-      );
+    http.expectOne('/api/jugadores/u-1/palabras-clave').flush(
+      {
+        codigo: 'PALABRA_INCORRECTA',
+        detail: 'Esa no es la palabra clave de tu pista actual. Te quedan 2 intentos.',
+        errores: 1,
+        intentosRestantes: 2,
+      },
+      { status: 422, statusText: 'Unprocessable Content' },
+    );
+    http.expectOne('/api/jugadores/u-1/progreso').flush(progreso([pista1], false, { errores: 1 }));
     await fixture.whenStable();
 
-    expect(
-      (fixture.nativeElement as HTMLElement).querySelector('.aviso.error')?.textContent,
-    ).toContain('no es la palabra clave');
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.aviso.error')?.textContent).toContain('no es la palabra clave');
+    expect(el.querySelector('.intentos')?.textContent).toContain('Te quedan 2 de 3');
+    expect(el.querySelectorAll('.intentos .bloque.usado').length).toBe(1);
+  });
+
+  it('al tercer error muestra la penalización en lugar del formulario', async () => {
+    vi.useFakeTimers({ now: new Date('2026-12-08T20:00:00Z'), toFake: ['Date'] });
+    const fixture = await abrir(progreso([pista1], false, { errores: 2 }));
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.intentos.ultimo')?.textContent).toContain('Te queda 1 intento');
+
+    await enviarPalabra(fixture, 'creeper');
+    http.expectOne('/api/jugadores/u-1/palabras-clave').flush(
+      {
+        codigo: 'JUGADOR_PENALIZADO',
+        detail: 'Fallaste 3 palabras clave seguidas. No podrás escribir otra durante 4 horas.',
+        penalizadoHasta: '2026-12-09T00:00:00Z',
+      },
+      { status: 429, statusText: 'Too Many Requests' },
+    );
+    http
+      .expectOne('/api/jugadores/u-1/progreso')
+      .flush(progreso([pista1], false, { errores: 3, penalizadoHasta: '2026-12-09T00:00:00Z' }));
+    await fixture.whenStable();
+
+    expect(el.querySelector('form')).toBeNull();
+    expect(el.querySelector('.aviso.error')?.textContent).toContain('4 horas');
+    expect(el.querySelector('.penalizacion .cuenta')?.textContent).toContain('4 h 0 min');
+  });
+
+  it('vuelve a mostrar el formulario cuando termina la penalización', async () => {
+    vi.useFakeTimers({
+      now: new Date('2026-12-08T20:00:00Z'),
+      toFake: ['Date', 'setInterval', 'clearInterval'],
+    });
+    const fixture = await abrir(
+      progreso([pista1], false, { errores: 3, penalizadoHasta: '2026-12-08T20:00:05Z' }),
+    );
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('form')).toBeNull();
+    expect(el.querySelector('.penalizacion .cuenta')?.textContent).toContain('5 s');
+
+    vi.advanceTimersByTime(5_000);
+    await fixture.whenStable();
+
+    expect(el.querySelector('.penalizacion')).toBeNull();
+    expect(el.querySelector('form')).not.toBeNull();
+    expect(el.querySelector('.intentos')?.textContent).toContain('3 intentos antes');
+    expect(el.querySelector('.aviso.info')?.textContent).toContain('Terminó tu penalización');
   });
 
   it('oculta el formulario al completar la búsqueda', async () => {

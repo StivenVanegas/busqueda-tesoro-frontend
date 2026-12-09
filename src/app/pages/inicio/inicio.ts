@@ -1,11 +1,12 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, effect, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { BusquedaApiService } from '../../core/busqueda-api.service';
 import { leerError } from '../../core/errores';
-import { Progreso } from '../../core/modelos';
+import { CodigoError, Progreso } from '../../core/modelos';
 import { SesionService } from '../../core/sesion.service';
+import { formatearRestante, msHasta, relojPorSegundo } from '../../core/tiempo';
 
 type Aviso = { tipo: 'exito' | 'info' | 'error'; mensaje: string };
 
@@ -39,7 +40,54 @@ export class Inicio implements OnInit {
     return p && p.totalPistas > 0 ? Math.round((p.pistas.length / p.totalPistas) * 100) : 0;
   });
 
+  private readonly ahora = relojPorSegundo();
+
+  /** Tiempo que falta para que termine la penalización (0 si no hay). */
+  private readonly restanteMs = computed(() =>
+    msHasta(this.progreso()?.penalizadoHasta ?? null, this.ahora()),
+  );
+  protected readonly penalizado = computed(() => this.restanteMs() > 0);
+  protected readonly restante = computed(() => formatearRestante(this.restanteMs()));
+
+  /** Errores vigentes: al terminar la penalización vuelven a cero. */
+  private readonly errores = computed(() => {
+    const p = this.progreso();
+    if (!p || (p.penalizadoHasta && !this.penalizado())) {
+      return 0;
+    }
+    return p.errores;
+  });
+  protected readonly intentosRestantes = computed(() =>
+    Math.max(0, (this.progreso()?.maxErrores ?? 0) - this.errores()),
+  );
+  /** Un bloque por intento: true si aún está disponible. */
+  protected readonly bloquesIntentos = computed(() =>
+    Array.from(
+      { length: this.progreso()?.maxErrores ?? 0 },
+      (_, i) => i < this.intentosRestantes(),
+    ),
+  );
+
+  constructor() {
+    // Cuando la cuenta regresiva llega a cero el formulario vuelve a aparecer
+    let estabaPenalizado = false;
+    effect(() => {
+      const penalizado = this.penalizado();
+      if (estabaPenalizado && !penalizado) {
+        this.aviso.set({
+          tipo: 'info',
+          mensaje: 'Terminó tu penalización: ya puedes volver a escribir palabras clave.',
+        });
+      }
+      estabaPenalizado = penalizado;
+    });
+  }
+
   ngOnInit(): void {
+    this.cargarProgreso();
+  }
+
+  private cargarProgreso(): void {
     const jugador = this.jugador();
     if (!jugador) {
       return;
@@ -77,7 +125,12 @@ export class Inicio implements OnInit {
       },
       error: (err) => {
         this.enviando.set(false);
-        this.manejarError(err);
+        const codigo = this.manejarError(err);
+        if (codigo === 'PALABRA_INCORRECTA' || codigo === 'JUGADOR_PENALIZADO') {
+          // Actualiza el contador de intentos o muestra la penalización
+          this.formulario.reset();
+          this.cargarProgreso();
+        }
       },
     });
   }
@@ -87,12 +140,13 @@ export class Inicio implements OnInit {
     this.router.navigateByUrl('/ingresar');
   }
 
-  private manejarError(err: unknown): void {
+  private manejarError(err: unknown): CodigoError | undefined {
     const error = leerError(err);
     if (error.codigo === 'JUGADOR_NO_REGISTRADO') {
       this.cambiarJugador();
-      return;
+    } else {
+      this.aviso.set({ tipo: 'error', mensaje: error.mensaje });
     }
-    this.aviso.set({ tipo: 'error', mensaje: error.mensaje });
+    return error.codigo;
   }
 }

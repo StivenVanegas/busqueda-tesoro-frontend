@@ -26,13 +26,18 @@ El encabezado tiene dos tarjetas que se actualizan cada minuto:
    El jugador (UUID y nombre) queda guardado en el navegador (`localStorage`), así que no
    tiene que volver a escribirlo. No hay contraseñas: "No soy yo" permite cambiar de jugador.
 2. **`/`**: muestra la pista actual, el progreso (X / N pistas) y el campo para la siguiente
-   palabra clave. Las pistas anteriores quedan en un historial desplegable.
+   palabra clave. Las pistas anteriores quedan en un historial desplegable. Debajo del campo se
+   ven los intentos que quedan antes de la penalización; si el jugador está penalizado, el campo
+   se reemplaza por una cuenta regresiva y vuelve a aparecer cuando termina.
 
 3. **`/ranking`** (pestaña *Ranking*, pública): top 10 de jugadores. Cada uno tiene un stepper con un
    paso por pista: los resueltos en verde y el siguiente resaltado. Si el jugador que mira la página
    no está en el top, aparece al final con su puesto real. Se actualiza cada 30 s.
 
-4. **`/reglas`** (pestaña *Reglas*, pública): reglas del evento agrupadas por sección.
+4. **`/penalizacion`** (pestaña *Penalización*, pública): jugadores penalizados ahora, con su
+   cuenta regresiva, y jugadores con al menos un error (p. ej. 2 / 3). Se actualiza cada 30 s.
+
+5. **`/reglas`** (pestaña *Reglas*, pública): reglas del evento agrupadas por sección.
    Para cambiarlas, edita `src/app/pages/reglas/reglas.datos.ts`; la numeración es automática.
 
 ## Estructura (`src/app`)
@@ -42,5 +47,6 @@ El encabezado tiene dos tarjetas que se actualizan cada minuto:
 - `pages/ingresar` – ingreso con el nombre de Minecraft
 - `pages/inicio` – la búsqueda: pista actual, progreso y palabras clave
 - `pages/ranking` – top 10 con el avance de cada jugador
+- `pages/penalizacion` – jugadores penalizados y con errores
 - `pages/reglas` – reglas del evento (contenido en `reglas.datos.ts`)
 - `pages/_formularios.scss` – estilos compartidos de tarjetas y formularios

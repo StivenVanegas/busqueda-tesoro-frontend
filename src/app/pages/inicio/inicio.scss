@@ -115,3 +115,62 @@ button.enlace {
     color: var(--color-gris);
   }
 }
+
+.penalizacion {
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  text-align: center;
+  background: rgba(211, 58, 44, 0.12);
+  border: 2px dashed #d33a2c;
+
+  h3 {
+    margin: 0 0 0.5rem;
+    color: #ff8a80;
+  }
+
+  p {
+    margin: 0 0 0.4rem;
+  }
+
+  .cuenta {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 1.8rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-oro);
+  }
+
+  small {
+    color: var(--color-gris);
+  }
+}
+
+.intentos {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.75rem 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--color-gris);
+
+  .bloques {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .bloque {
+    width: 0.9rem;
+    height: 0.9rem;
+    background: var(--color-pasto);
+    border: 2px solid #3d7a23;
+
+    &.usado {
+      background: #d33a2c;
+      border-color: #8e2219;
+    }
+  }
+
+  &.ultimo {
+    color: #ff8a80;
+  }
+}

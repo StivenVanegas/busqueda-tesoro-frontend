@@ -61,8 +61,9 @@ export const SECCIONES_REGLAS: SeccionReglas[] = [
         texto: 'x-ray, free cam, radares de entidades o cualquier cosa que revele ubicaciones.',
       },
       {
-        titulo: 'No intentes adivinar palabras al azar',
-        texto: 'enviando muchos intentos en la página.',
+        titulo: 'No intentes adivinar palabras al azar:',
+        texto:
+          'si fallas 3 palabras clave seguidas no podrás escribir otra durante 4 horas. Los errores vuelven a cero cada vez que desbloqueas una pista.',
       },
     ],
   },

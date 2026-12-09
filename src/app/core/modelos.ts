@@ -10,6 +10,12 @@ export interface Progreso {
   totalPistas: number;
   completada: boolean;
   pistas: PistaDesbloqueada[];
+  /** Palabras erradas seguidas desde la última pista desbloqueada */
+  errores: number;
+  /** Errores que provocan una penalización */
+  maxErrores: number;
+  /** Fin de la penalización activa, o null si puede escribir palabras clave */
+  penalizadoHasta: string | null;
 }
 
 export interface ResultadoClave {
@@ -30,6 +36,7 @@ export type CodigoError =
   | 'NOMBRE_NO_EXISTE'
   | 'JUGADOR_NO_REGISTRADO'
   | 'PALABRA_INCORRECTA'
+  | 'JUGADOR_PENALIZADO'
   | 'BUSQUEDA_COMPLETADA'
   | 'MINECRAFT_NO_DISPONIBLE'
   | 'DATOS_INVALIDOS'
@@ -102,4 +109,28 @@ export interface Ranking {
   jugadores: PuestoRanking[];
   /** El jugador que consulta, si no aparece en el top */
   miPuesto: PuestoRanking | null;
+}
+
+/** Jugador que no puede escribir palabras clave por ahora. */
+export interface JugadorPenalizado {
+  uuid: string;
+  nombre: string;
+  penalizadoHasta: string;
+  /** Penalizaciones recibidas en total, contando la actual */
+  penalizaciones: number;
+}
+
+/** Jugador con palabras erradas que aún no llega a la penalización. */
+export interface JugadorConErrores {
+  uuid: string;
+  nombre: string;
+  errores: number;
+  penalizaciones: number;
+}
+
+export interface Penalizaciones {
+  maxErrores: number;
+  duracionMinutos: number;
+  penalizados: JugadorPenalizado[];
+  conErrores: JugadorConErrores[];
 }
