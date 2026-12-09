@@ -1,0 +1,22 @@
+<section class="tarjeta">
+  <header class="titulo">
+    <h2>Reglas</h2>
+    <p>Para que la búsqueda sea justa y divertida para todos.</p>
+  </header>
+
+  @for (seccion of secciones; track seccion.titulo) {
+    <section class="seccion">
+      <h3>{{ seccion.titulo }}</h3>
+      <ol class="reglas" [start]="seccion.inicio">
+        @for (regla of seccion.reglas; track regla.titulo) {
+          <li>
+            <span class="numero" aria-hidden="true">{{ seccion.inicio + $index }}</span>
+            <p>
+              <strong>{{ regla.titulo }}</strong> {{ regla.texto }}
+            </p>
+          </li>
+        }
+      </ol>
+    </section>
+  }
+</section>

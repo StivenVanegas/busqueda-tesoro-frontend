@@ -7,15 +7,14 @@
 </header>
 
 <nav class="pestanas" aria-label="Secciones">
-  <a routerLink="/" [class.activa]="!enRanking()" [attr.aria-current]="!enRanking() ? 'page' : null"
-    >Búsqueda</a
-  >
-  <a
-    routerLink="/ranking"
-    [class.activa]="enRanking()"
-    [attr.aria-current]="enRanking() ? 'page' : null"
-    >Ranking</a
-  >
+  @for (pestana of pestanas; track pestana.seccion) {
+    <a
+      [routerLink]="pestana.ruta"
+      [class.activa]="seccion() === pestana.seccion"
+      [attr.aria-current]="seccion() === pestana.seccion ? 'page' : null"
+      >{{ pestana.nombre }}</a
+    >
+  }
 </nav>
 
 <main class="contenido">

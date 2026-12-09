@@ -14,6 +14,12 @@ import { TarjetaTwitch } from './encabezado/tarjeta-twitch/tarjeta-twitch';
 export class App {
   private readonly router = inject(Router);
 
+  protected readonly pestanas = [
+    { seccion: 'busqueda', nombre: 'Búsqueda', ruta: '/' },
+    { seccion: 'ranking', nombre: 'Ranking', ruta: '/ranking' },
+    { seccion: 'reglas', nombre: 'Reglas', ruta: '/reglas' },
+  ] as const;
+
   private readonly url = toSignal(
     this.router.events.pipe(
       filter((evento) => evento instanceof NavigationEnd),
@@ -22,6 +28,11 @@ export class App {
     { initialValue: this.router.url },
   );
 
-  /** "Búsqueda" agrupa la página principal y el ingreso. */
-  protected readonly enRanking = computed(() => this.url().startsWith('/ranking'));
+  /** Pestaña activa. "Búsqueda" agrupa la página principal y el ingreso. */
+  protected readonly seccion = computed(() => {
+    const url = this.url();
+    if (url.startsWith('/ranking')) return 'ranking';
+    if (url.startsWith('/reglas')) return 'reglas';
+    return 'busqueda';
+  });
 }

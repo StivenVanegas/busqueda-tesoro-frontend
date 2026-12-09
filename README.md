@@ -32,6 +32,9 @@ El encabezado tiene dos tarjetas que se actualizan cada minuto:
    paso por pista: los resueltos en verde y el siguiente resaltado. Si el jugador que mira la página
    no está en el top, aparece al final con su puesto real. Se actualiza cada 30 s.
 
+4. **`/reglas`** (pestaña *Reglas*, pública): reglas del evento agrupadas por sección.
+   Para cambiarlas, edita `src/app/pages/reglas/reglas.datos.ts`; la numeración es automática.
+
 ## Estructura (`src/app`)
 
 - `core` – API del backend, sesión del jugador, guards de rutas, modelos, consultas periódicas y manejo de errores
@@ -39,4 +42,5 @@ El encabezado tiene dos tarjetas que se actualizan cada minuto:
 - `pages/ingresar` – ingreso con el nombre de Minecraft
 - `pages/inicio` – la búsqueda: pista actual, progreso y palabras clave
 - `pages/ranking` – top 10 con el avance de cada jugador
+- `pages/reglas` – reglas del evento (contenido en `reglas.datos.ts`)
 - `pages/_formularios.scss` – estilos compartidos de tarjetas y formularios

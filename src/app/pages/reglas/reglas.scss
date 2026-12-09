@@ -1,0 +1,78 @@
+@use '../formularios';
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.tarjeta {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.titulo {
+  margin-bottom: 1.5rem;
+  text-align: center;
+
+  p {
+    margin: 0.25rem 0 0;
+    color: var(--color-gris);
+  }
+}
+
+.seccion + .seccion {
+  margin-top: 1.5rem;
+}
+
+h3 {
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.4rem;
+  font-size: 1.05rem;
+  color: var(--color-pasto);
+  border-bottom: 2px solid var(--color-borde);
+}
+
+.reglas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 0.6rem 0.8rem;
+    background: var(--color-fondo);
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.5;
+  }
+}
+
+// Número de la regla en un bloque, al estilo del resto de la página
+.numero {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.7rem;
+  height: 1.7rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-pasto);
+  border: 2px solid #3d7a23;
+}
+
+strong {
+  color: #fff;
+}
+
+@media (max-width: 30rem) {
+  .tarjeta {
+    padding: 1.25rem 0.75rem;
+  }
+}

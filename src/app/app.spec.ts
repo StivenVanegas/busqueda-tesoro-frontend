@@ -16,6 +16,7 @@ describe('App', () => {
         provideRouter([
           { path: '', component: PaginaVacia },
           { path: 'ranking', component: PaginaVacia },
+          { path: 'reglas', component: PaginaVacia },
         ]),
         provideHttpClient(),
         provideHttpClientTesting(),
@@ -44,5 +45,10 @@ describe('App', () => {
     await router.navigateByUrl('/ranking');
     await fixture.whenStable();
     expect(el.querySelector('.pestanas a.activa')?.textContent).toContain('Ranking');
+
+    await router.navigateByUrl('/reglas');
+    await fixture.whenStable();
+    expect(el.querySelector('.pestanas a.activa')?.textContent).toContain('Reglas');
+    expect(el.querySelectorAll('.pestanas a').length).toBe(3);
   });
 });

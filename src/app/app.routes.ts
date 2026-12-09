@@ -19,5 +19,10 @@ export const routes: Routes = [
     title: 'Ranking · Búsqueda del Tesoro',
     loadComponent: () => import('./pages/ranking/ranking').then((m) => m.Ranking),
   },
+  {
+    path: 'reglas',
+    title: 'Reglas · Búsqueda del Tesoro',
+    loadComponent: () => import('./pages/reglas/reglas').then((m) => m.Reglas),
+  },
   { path: '**', redirectTo: '' },
 ];
