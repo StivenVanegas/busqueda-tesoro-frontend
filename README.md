@@ -28,10 +28,15 @@ El encabezado tiene dos tarjetas que se actualizan cada minuto:
 2. **`/`**: muestra la pista actual, el progreso (X / N pistas) y el campo para la siguiente
    palabra clave. Las pistas anteriores quedan en un historial desplegable.
 
+3. **`/ranking`** (pestaña *Ranking*, pública): top 10 de jugadores. Cada uno tiene un stepper con un
+   paso por pista: los resueltos en verde y el siguiente resaltado. Si el jugador que mira la página
+   no está en el top, aparece al final con su puesto real. Se actualiza cada 30 s.
+
 ## Estructura (`src/app`)
 
 - `core` – API del backend, sesión del jugador, guards de rutas, modelos, consultas periódicas y manejo de errores
 - `encabezado` – tarjetas del servidor de Minecraft y de Twitch
 - `pages/ingresar` – ingreso con el nombre de Minecraft
 - `pages/inicio` – la búsqueda: pista actual, progreso y palabras clave
+- `pages/ranking` – top 10 con el avance de cada jugador
 - `pages/_formularios.scss` – estilos compartidos de tarjetas y formularios

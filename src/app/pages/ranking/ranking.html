@@ -1,0 +1,96 @@
+<section class="tarjeta">
+  <header class="titulo">
+    <h2>Ranking</h2>
+    <p>Los 10 exploradores que más pistas han desbloqueado.</p>
+  </header>
+
+  @let c = consulta();
+  @switch (c.tipo) {
+    @case ('ok') {
+      @let r = c.valor;
+      @if (r.jugadores.length === 0) {
+        <p class="vacio">Todavía nadie ha desbloqueado pistas. ¡Puedes ser el primero!</p>
+      } @else {
+        <ol class="puestos">
+          @for (p of r.jugadores; track p.uuid) {
+            <ng-container
+              *ngTemplateOutlet="fila; context: { $implicit: p, total: r.totalPistas }"
+            />
+          }
+        </ol>
+      }
+
+      @if (r.miPuesto; as yo) {
+        <p class="separador" aria-hidden="true">· · ·</p>
+        <ul class="puestos mi-puesto" aria-label="Tu puesto">
+          <ng-container
+            *ngTemplateOutlet="fila; context: { $implicit: yo, total: r.totalPistas }"
+          />
+        </ul>
+      }
+    }
+    @case ('error') {
+      <p class="vacio">No se pudo cargar el ranking. Intenta de nuevo en un momento.</p>
+    }
+    @default {
+      <p class="vacio">Cargando ranking…</p>
+    }
+  }
+</section>
+
+<!-- Fila de un jugador: datos a la izquierda, stepper al centro, conteo a la derecha -->
+<ng-template #fila let-p let-total="total">
+  <li
+    class="puesto"
+    [class.oro]="p.posicion === 1"
+    [class.plata]="p.posicion === 2"
+    [class.bronce]="p.posicion === 3"
+    [class.yo]="p.uuid === jugador()?.uuid"
+  >
+    <div class="jugador-info">
+      <div class="cabecera">
+        <span
+          class="posicion"
+          [attr.aria-label]="p.posicion ? 'Puesto ' + p.posicion : 'Sin puesto todavía'"
+          >{{ p.posicion ?? '–' }}</span
+        >
+        <img
+          class="cabeza"
+          [src]="'https://mc-heads.net/avatar/' + p.uuid + '/32'"
+          alt=""
+          width="32"
+          height="32"
+        />
+        <strong class="nombre">{{ p.nombre }}</strong>
+        @if (p.uuid === jugador()?.uuid) {
+          <span class="etiqueta tu">Tú</span>
+        }
+        @if (p.completada) {
+          <span class="etiqueta completo">¡Completó!</span>
+        }
+      </div>
+      <small class="fecha">
+        @if (p.ultimaPistaEn) {
+          Última pista: {{ p.ultimaPistaEn | date: 'd MMM, HH:mm' }}
+        } @else {
+          Aún no ha desbloqueado pistas
+        }
+      </small>
+    </div>
+
+    <span class="conteo">{{ p.pistas }}/{{ total }}</span>
+
+    <ol
+      class="stepper"
+      [class.compacto]="compacto(total)"
+      [style.--pasos]="total"
+      [attr.aria-label]="p.pistas + ' de ' + total + ' pistas desbloqueadas'"
+    >
+      @for (paso of pasos(total); track paso) {
+        <li class="paso" [class.hecho]="paso <= p.pistas" [class.actual]="paso === p.pistas + 1">
+          <span class="marca">{{ paso <= p.pistas ? '✓' : paso }}</span>
+        </li>
+      }
+    </ol>
+  </li>
+</ng-template>

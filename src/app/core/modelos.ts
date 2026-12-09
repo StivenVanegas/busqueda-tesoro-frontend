@@ -84,3 +84,22 @@ export interface EstadoTwitch {
   enVivoDesde: string | null;
   consultadoEn: string;
 }
+
+/** Un jugador en el ranking. */
+export interface PuestoRanking {
+  /** Puesto en el ranking, o null si aún no tiene pistas */
+  posicion: number | null;
+  uuid: string;
+  nombre: string;
+  /** Pistas desbloqueadas */
+  pistas: number;
+  completada: boolean;
+  ultimaPistaEn: string | null;
+}
+
+export interface Ranking {
+  totalPistas: number;
+  jugadores: PuestoRanking[];
+  /** El jugador que consulta, si no aparece en el top */
+  miPuesto: PuestoRanking | null;
+}

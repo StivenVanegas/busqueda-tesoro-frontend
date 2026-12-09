@@ -6,6 +6,18 @@
   </div>
 </header>
 
+<nav class="pestanas" aria-label="Secciones">
+  <a routerLink="/" [class.activa]="!enRanking()" [attr.aria-current]="!enRanking() ? 'page' : null"
+    >Búsqueda</a
+  >
+  <a
+    routerLink="/ranking"
+    [class.activa]="enRanking()"
+    [attr.aria-current]="enRanking() ? 'page' : null"
+    >Ranking</a
+  >
+</nav>
+
 <main class="contenido">
   <router-outlet />
 </main>

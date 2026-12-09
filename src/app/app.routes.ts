@@ -14,5 +14,10 @@ export const routes: Routes = [
     canActivate: [sinJugador],
     loadComponent: () => import('./pages/ingresar/ingresar').then((m) => m.Ingresar),
   },
+  {
+    path: 'ranking',
+    title: 'Ranking · Búsqueda del Tesoro',
+    loadComponent: () => import('./pages/ranking/ranking').then((m) => m.Ranking),
+  },
   { path: '**', redirectTo: '' },
 ];

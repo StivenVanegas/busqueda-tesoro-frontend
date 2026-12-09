@@ -1,0 +1,247 @@
+@use '../formularios';
+
+// El componente ocupa todo el ancho disponible para que la tarjeta pueda crecer
+:host {
+  display: block;
+  width: 100%;
+}
+
+.tarjeta {
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+.titulo {
+  margin-bottom: 1.25rem;
+  text-align: center;
+
+  p {
+    margin: 0.25rem 0 0;
+    color: var(--color-gris);
+  }
+}
+
+.vacio {
+  text-align: center;
+  color: var(--color-gris);
+}
+
+.puestos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.separador {
+  margin: 0.75rem 0;
+  text-align: center;
+  letter-spacing: 0.3em;
+  color: var(--color-gris);
+}
+
+.puesto {
+  --color-puesto: var(--color-borde);
+
+  // Pantallas anchas: jugador | stepper | conteo, en una sola fila
+  display: grid;
+  grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr) auto;
+  grid-template-areas: 'info stepper conteo';
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-fondo);
+  border-left: 6px solid var(--color-puesto);
+
+  &.oro {
+    --color-puesto: #f5c542;
+  }
+
+  &.plata {
+    --color-puesto: #c9c9c9;
+  }
+
+  &.bronce {
+    --color-puesto: #cd7f32;
+  }
+
+  &.yo {
+    outline: 2px solid var(--color-pasto);
+  }
+}
+
+.jugador-info {
+  grid-area: info;
+  min-width: 0;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.posicion {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.8rem;
+  height: 1.8rem;
+  font-weight: 700;
+  color: #1d1f21;
+  background: var(--color-puesto);
+}
+
+.puesto:not(.oro, .plata, .bronce) .posicion {
+  color: var(--color-texto);
+}
+
+.cabeza {
+  flex-shrink: 0;
+  image-rendering: pixelated;
+}
+
+.nombre {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.etiqueta {
+  flex-shrink: 0;
+  padding: 0.05rem 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+
+  &.tu {
+    color: #fff;
+    background: var(--color-pasto);
+  }
+
+  &.completo {
+    color: #1d1f21;
+    background: var(--color-oro);
+  }
+}
+
+.conteo {
+  grid-area: conteo;
+  min-width: 2.5rem;
+  text-align: right;
+  font-weight: 700;
+  color: var(--color-oro);
+}
+
+// Stepper: un paso por pista, unidos por una línea que se pinta al avanzar
+.stepper {
+  grid-area: stepper;
+  display: grid;
+  grid-template-columns: repeat(var(--pasos), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paso {
+  position: relative;
+  display: flex;
+  justify-content: center;
+
+  // Línea que une con el paso anterior
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 50%;
+    width: 100%;
+    height: 4px;
+    background: var(--color-borde);
+    transform: translateY(-50%);
+    z-index: 0;
+  }
+
+  &:first-child::before {
+    display: none;
+  }
+
+  &.hecho::before {
+    background: var(--color-pasto);
+  }
+}
+
+.marca {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: min(1.9rem, 85%);
+  aspect-ratio: 1;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-gris);
+  background: var(--color-panel);
+  border: 3px solid var(--color-borde);
+}
+
+.hecho .marca {
+  color: #fff;
+  background: var(--color-pasto);
+  border-color: #3d7a23;
+}
+
+.actual .marca {
+  color: var(--color-oro);
+  border-color: var(--color-oro);
+}
+
+// Muchas pistas: pasos más pequeños y sin números
+.compacto {
+  .marca {
+    width: min(1rem, 80%);
+    font-size: 0;
+    border-width: 2px;
+  }
+
+  .paso::before {
+    height: 3px;
+  }
+}
+
+.fecha {
+  display: block;
+  margin-top: 0.3rem;
+  padding-left: 2.4rem; // alineada con la cabeza, después del número de puesto
+  color: var(--color-gris);
+}
+
+// Pantallas angostas: jugador y conteo arriba, stepper abajo
+@media (max-width: 48rem) {
+  .puesto {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'info conteo'
+      'stepper stepper';
+  }
+
+  .stepper {
+    margin-top: 0.4rem;
+  }
+
+  // Las etiquetas bajan de línea antes que recortar el nombre
+  .cabecera {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 30rem) {
+  .tarjeta {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .puesto {
+    padding: 0.75rem;
+  }
+}

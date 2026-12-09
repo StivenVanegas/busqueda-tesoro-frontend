@@ -1,12 +1,27 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { filter, map } from 'rxjs';
 import { TarjetaServidor } from './encabezado/tarjeta-servidor/tarjeta-servidor';
 import { TarjetaTwitch } from './encabezado/tarjeta-twitch/tarjeta-twitch';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, TarjetaServidor, TarjetaTwitch],
+  imports: [RouterOutlet, RouterLink, TarjetaServidor, TarjetaTwitch],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
-export class App {}
+export class App {
+  private readonly router = inject(Router);
+
+  private readonly url = toSignal(
+    this.router.events.pipe(
+      filter((evento) => evento instanceof NavigationEnd),
+      map((evento) => evento.urlAfterRedirects),
+    ),
+    { initialValue: this.router.url },
+  );
+
+  /** "Búsqueda" agrupa la página principal y el ingreso. */
+  protected readonly enRanking = computed(() => this.url().startsWith('/ranking'));
+}
