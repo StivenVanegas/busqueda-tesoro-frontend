@@ -1,0 +1,61 @@
+@use '../tarjeta';
+
+$morado-twitch: #9146ff;
+$rojo-vivo: #eb0400;
+
+.twitch {
+  border-left: 4px solid $morado-twitch;
+  transition: border-color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $morado-twitch;
+  }
+
+  .avatar {
+    overflow: hidden;
+    background: $morado-twitch;
+    border: 3px solid var(--color-borde);
+    border-radius: 50%;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &.en-vivo .avatar {
+    border-color: $rojo-vivo;
+  }
+
+  .insignia {
+    flex-shrink: 0;
+    padding: 0.05rem 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-gris);
+    background: rgba(255, 255, 255, 0.1);
+
+    &.vivo {
+      color: #fff;
+      background: $rojo-vivo;
+    }
+  }
+
+  // Máximo dos líneas para el título o la descripción
+  .resumen {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .detalle {
+    margin: 0.2rem 0 0;
+    font-size: 0.8rem;
+    color: #bf94ff;
+  }
+}

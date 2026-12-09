@@ -43,15 +43,13 @@ describe('Ingresar', () => {
 
   it('muestra el error si el nombre no existe en Minecraft', async () => {
     const fixture = await escribirNombreYEnviar('NoExiste123');
-    http
-      .expectOne('/api/jugadores')
-      .flush(
-        {
-          codigo: 'NOMBRE_NO_EXISTE',
-          detail: 'No existe ninguna cuenta de Minecraft llamada "NoExiste123".',
-        },
-        { status: 404, statusText: 'Not Found' },
-      );
+    http.expectOne('/api/jugadores').flush(
+      {
+        codigo: 'NOMBRE_NO_EXISTE',
+        detail: 'No existe ninguna cuenta de Minecraft llamada "NoExiste123".',
+      },
+      { status: 404, statusText: 'Not Found' },
+    );
     await fixture.whenStable();
 
     expect(

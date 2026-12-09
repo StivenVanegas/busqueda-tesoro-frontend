@@ -15,8 +15,10 @@ npm run build                  # compila a dist/frontend
 
 En desarrollo, `proxy.conf.json` redirige `/api/**` a `http://localhost:8080`, así que
 el frontend llama a rutas relativas (`/api/...`) y no hay problemas de CORS.
-El encabezado muestra el servidor de Minecraft al estilo de la lista de multijugador del juego:
-ícono, nombre, descripción con colores y jugadores conectados. Se actualiza cada minuto.
+El encabezado tiene dos tarjetas que se actualizan cada minuto:
+
+- **Servidor de Minecraft**, al estilo de la lista de multijugador: ícono, nombre, descripción con colores y jugadores conectados.
+- **Canal de Twitch**: foto, nombre, si está en vivo u offline, y el título y juego del stream (o del último stream si está offline). En vivo también muestra los espectadores. Lleva al canal.
 
 ## Flujo
 
@@ -28,7 +30,8 @@ El encabezado muestra el servidor de Minecraft al estilo de la lista de multijug
 
 ## Estructura (`src/app`)
 
-- `core` – API del backend, sesión del jugador, guards de rutas, modelos y manejo de errores
+- `core` – API del backend, sesión del jugador, guards de rutas, modelos, consultas periódicas y manejo de errores
+- `encabezado` – tarjetas del servidor de Minecraft y de Twitch
 - `pages/ingresar` – ingreso con el nombre de Minecraft
 - `pages/inicio` – la búsqueda: pista actual, progreso y palabras clave
 - `pages/_formularios.scss` – estilos compartidos de tarjetas y formularios

@@ -1,0 +1,63 @@
+@use '../tarjeta';
+
+.servidor {
+  .icono {
+    image-rendering: pixelated;
+  }
+
+  .sin-icono {
+    background: repeating-conic-gradient(#6b6b6b 0% 25%, #545454 0% 50%) 0 0 / 16px 16px;
+  }
+
+  .jugadores {
+    flex-shrink: 0;
+    font-size: 0.9rem;
+    color: var(--color-gris);
+
+    &.en-linea {
+      color: #fff;
+
+      &::before {
+        content: '';
+        display: inline-block;
+        width: 0.55rem;
+        height: 0.55rem;
+        margin-right: 0.35rem;
+        background: var(--color-pasto);
+      }
+    }
+
+    .etiqueta {
+      color: var(--color-gris);
+    }
+  }
+
+  .motd {
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.6);
+  }
+
+  .negrita {
+    font-weight: 700;
+  }
+
+  .cursiva {
+    font-style: italic;
+  }
+
+  .subrayado {
+    text-decoration: underline;
+  }
+
+  .tachado {
+    text-decoration: line-through;
+  }
+
+  .subrayado.tachado {
+    text-decoration: underline line-through;
+  }
+
+  &.apagado .icono {
+    filter: grayscale(1);
+    opacity: 0.6;
+  }
+}

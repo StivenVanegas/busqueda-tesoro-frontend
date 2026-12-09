@@ -1,13 +1,11 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, catchError, interval, map, of, startWith, switchMap } from 'rxjs';
+import { Observable } from 'rxjs';
+import { Consulta, consultaPeriodica } from './consulta-periodica';
 import { EstadoServidor } from './modelos';
 
 /** Cada cuánto se actualiza el estado (el backend además lo guarda 30 s). */
-export const INTERVALO_ESTADO_MS = 60_000;
-
-export type EstadoVisible =
-  { tipo: 'consultando' } | { tipo: 'sin-pagina' } | { tipo: 'servidor'; estado: EstadoServidor };
+export const INTERVALO_SERVIDOR_MS = 60_000;
 
 @Injectable({ providedIn: 'root' })
 export class ServidorService {
@@ -17,16 +15,7 @@ export class ServidorService {
     return this.http.get<EstadoServidor>('/api/servidor/estado');
   }
 
-  /** Estado actualizado periódicamente; un fallo no corta las siguientes consultas. */
-  estadoPeriodico(): Observable<EstadoVisible> {
-    return interval(INTERVALO_ESTADO_MS).pipe(
-      startWith(0),
-      switchMap(() =>
-        this.estado().pipe(
-          map((estado): EstadoVisible => ({ tipo: 'servidor', estado })),
-          catchError(() => of<EstadoVisible>({ tipo: 'sin-pagina' })),
-        ),
-      ),
-    );
+  estadoPeriodico(): Observable<Consulta<EstadoServidor>> {
+    return consultaPeriodica(() => this.estado(), INTERVALO_SERVIDOR_MS);
   }
 }

@@ -1,0 +1,43 @@
+@let c = consulta();
+@if (c.tipo === 'ok' && c.valor.disponible) {
+  @let t = c.valor;
+  <a
+    class="tarjeta-estado twitch"
+    [class.en-vivo]="t.enVivo"
+    [href]="t.url"
+    target="_blank"
+    rel="noopener noreferrer"
+    [attr.aria-label]="
+      t.nombre + (t.enVivo ? ' está en vivo en Twitch' : ' está offline en Twitch')
+    "
+  >
+    <div class="icono avatar">
+      @if (t.imagen) {
+        <img [src]="t.imagen" alt="" width="64" height="64" />
+      }
+    </div>
+    <div class="info">
+      <div class="fila">
+        <strong class="nombre">{{ t.nombre }}</strong>
+        @if (t.enVivo) {
+          <span class="insignia vivo">En vivo</span>
+        } @else {
+          <span class="insignia">Offline</span>
+        }
+      </div>
+      @if (t.titulo) {
+        <p class="texto resumen">{{ t.titulo }}</p>
+      }
+      <p class="detalle">
+        @if (t.enVivo) {
+          @if (t.juego) {
+            {{ t.juego }} ·
+          }
+          {{ t.espectadores | number }} espectadores
+        } @else {
+          {{ t.juego ?? 'twitch.tv/' + t.login }}
+        }
+      </p>
+    </div>
+  </a>
+}

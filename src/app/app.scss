@@ -21,113 +21,18 @@
   }
 }
 
+.tarjetas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 61rem;
+}
+
 .contenido {
   flex: 1;
   display: grid;
   place-items: center;
   padding: 2rem 1rem;
-}
-
-// Tarjeta al estilo de la lista de multijugador del juego
-.servidor {
-  display: flex;
-  gap: 0.75rem;
-  width: 100%;
-  max-width: 34rem;
-  padding: 0.5rem;
-  text-align: left;
-  background: rgba(0, 0, 0, 0.6);
-  border: 2px solid rgba(255, 255, 255, 0.15);
-
-  .icono {
-    flex-shrink: 0;
-    width: 64px;
-    height: 64px;
-    image-rendering: pixelated;
-  }
-
-  .sin-icono {
-    background: repeating-conic-gradient(#6b6b6b 0% 25%, #545454 0% 50%) 0 0 / 16px 16px;
-  }
-
-  .info {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .fila {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.75rem;
-  }
-
-  .nombre {
-    font-size: 1.1rem;
-    color: #fff;
-  }
-
-  .jugadores {
-    flex-shrink: 0;
-    font-size: 0.9rem;
-    color: var(--color-gris);
-
-    &.en-linea {
-      color: #fff;
-
-      &::before {
-        content: '';
-        display: inline-block;
-        width: 0.55rem;
-        height: 0.55rem;
-        margin-right: 0.35rem;
-        background: var(--color-pasto);
-      }
-    }
-
-    .etiqueta {
-      color: var(--color-gris);
-    }
-  }
-
-  .motd {
-    margin: 0.3rem 0 0;
-    font-size: 0.9rem;
-    line-height: 1.4;
-    color: var(--color-gris);
-    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.6);
-    overflow-wrap: anywhere;
-  }
-
-  .negrita {
-    font-weight: 700;
-  }
-
-  .cursiva {
-    font-style: italic;
-  }
-
-  .subrayado {
-    text-decoration: underline;
-  }
-
-  .tachado {
-    text-decoration: line-through;
-  }
-
-  .subrayado.tachado {
-    text-decoration: underline line-through;
-  }
-
-  &.apagado .icono {
-    filter: grayscale(1);
-    opacity: 0.6;
-  }
-}
-
-.aviso-conexion {
-  margin: 0;
-  padding: 0.25rem 0.75rem;
-  font-size: 0.9rem;
-  background: rgba(0, 0, 0, 0.25);
 }

@@ -63,3 +63,24 @@ export interface EstadoServidor {
   icono: string | null;
   consultadoEn: string;
 }
+
+/** Estado del canal de Twitch del evento. */
+export interface EstadoTwitch {
+  /** false si el backend no tiene credenciales de Twitch o canal */
+  configurado: boolean;
+  /** false si no se pudo consultar Twitch */
+  disponible: boolean;
+  enVivo: boolean;
+  login: string | null;
+  nombre: string | null;
+  /** Foto de perfil */
+  imagen: string | null;
+  url: string | null;
+  /** Título del stream en vivo, o del último stream si está offline */
+  titulo: string | null;
+  /** Juego del stream en vivo, o del último stream si está offline */
+  juego: string | null;
+  espectadores: number | null;
+  enVivoDesde: string | null;
+  consultadoEn: string;
+}

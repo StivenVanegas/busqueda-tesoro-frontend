@@ -1,0 +1,50 @@
+@let c = consulta();
+@switch (c.tipo) {
+  @case ('ok') {
+    @let s = c.valor;
+    @if (s.configurado) {
+      <section class="tarjeta-estado servidor" [class.apagado]="!s.enLinea" role="status">
+        @if (s.icono) {
+          <img class="icono" [src]="s.icono" alt="" width="64" height="64" />
+        } @else {
+          <div class="icono sin-icono" aria-hidden="true"></div>
+        }
+        <div class="info">
+          <div class="fila">
+            <strong class="nombre">{{ s.nombre ?? 'Servidor de Minecraft' }}</strong>
+            @if (s.enLinea) {
+              <span class="jugadores en-linea">
+                {{ s.jugadoresConectados }}/{{ s.jugadoresMaximo }}
+                <span class="etiqueta">jugadores</span>
+              </span>
+            } @else {
+              <span class="jugadores">Fuera de línea</span>
+            }
+          </div>
+          @if (s.enLinea && s.descripcion.length > 0) {
+            <p class="texto motd" [attr.aria-label]="s.descripcionTexto">
+              @for (segmento of s.descripcion; track $index) {
+                <span
+                  [style.color]="segmento.color"
+                  [class.negrita]="segmento.negrita"
+                  [class.cursiva]="segmento.cursiva"
+                  [class.subrayado]="segmento.subrayado"
+                  [class.tachado]="segmento.tachado"
+                  >{{ segmento.texto }}</span
+                >
+              }
+            </p>
+          } @else if (!s.enLinea) {
+            <p class="texto">El servidor está apagado en este momento.</p>
+          }
+        </div>
+      </section>
+    }
+  }
+  @case ('error') {
+    <p class="aviso-conexion" role="status">Sin conexión con la página</p>
+  }
+  @default {
+    <p class="aviso-conexion">Consultando servidor…</p>
+  }
+}
