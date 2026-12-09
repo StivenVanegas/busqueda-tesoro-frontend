@@ -1,13 +1,23 @@
+// Letra pixelada para el título y los encabezados (alojada en el sitio, sin Google Fonts)
+@use '@fontsource/pixelify-sans/600.css' as pixel-600;
+@use '@fontsource/pixelify-sans/700.css' as pixel-700;
+
 :root {
-  --color-fondo: #1d1f21;
-  --color-panel: #2b2d30;
-  --color-borde: #4a4d52;
-  --color-texto: #f0f0f0;
-  --color-tierra: #5b3d24;
+  // Noche en el mundo: pizarra azulada de fondo, oro del tesoro como acento
+  --color-noche: #0f141c;
+  --color-fondo: #161d28;
+  --color-panel: #1d2633;
+  --color-borde: #33404f;
+  --color-texto: #eef1f5;
   --color-pasto: #5fa83a;
   --color-oro: #f5c542;
   --color-redstone: #d33a2c;
-  --color-gris: #8a8a8a;
+  --color-gris: #95a1b1;
+
+  --letra-pixel: 'Pixelify Sans', system-ui, sans-serif;
+  --ancho-pagina: 64rem;
+
+  color-scheme: dark;
 }
 
 *,
@@ -16,9 +26,40 @@
   box-sizing: border-box;
 }
 
+html {
+  min-height: 100%;
+  background: var(--color-noche);
+}
+
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
   color: var(--color-texto);
-  background: var(--color-fondo);
+  background:
+    // Brillo cálido arriba, como una antorcha sobre el título
+    radial-gradient(ellipse 60rem 22rem at 50% -6rem, rgba(245, 197, 66, 0.13), transparent 70%),
+    // Cuadrícula de bloques de 32 px, apenas visible
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 32px 32px,
+    // De la superficie a la profundidad
+    linear-gradient(180deg, #1a2330 0%, var(--color-noche) 70rem);
+  background-attachment: fixed;
+}
+
+h1,
+h2 {
+  font-family: var(--letra-pixel);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-oro);
+  outline-offset: 2px;
 }

@@ -1,21 +1,26 @@
+<nav class="pestanas" aria-label="Secciones">
+  <div class="pestanas-fila">
+    @for (pestana of pestanas; track pestana.seccion) {
+      <a
+        [routerLink]="pestana.ruta"
+        [class.activa]="seccion() === pestana.seccion"
+        [attr.aria-current]="seccion() === pestana.seccion ? 'page' : null"
+        >{{ pestana.nombre }}</a
+      >
+    }
+  </div>
+</nav>
+
 <header class="encabezado">
-  <h1>Búsqueda del Tesoro</h1>
-  <div class="tarjetas">
+  <div class="marca">
+    <h1>Búsqueda del Tesoro</h1>
+    <p>Encuentra las palabras clave escondidas en el mundo y desbloquea cada pista.</p>
+  </div>
+  <div class="estado" aria-label="Servidor y canal en vivo">
     <app-tarjeta-servidor />
     <app-tarjeta-twitch />
   </div>
 </header>
-
-<nav class="pestanas" aria-label="Secciones">
-  @for (pestana of pestanas; track pestana.seccion) {
-    <a
-      [routerLink]="pestana.ruta"
-      [class.activa]="seccion() === pestana.seccion"
-      [attr.aria-current]="seccion() === pestana.seccion ? 'page' : null"
-      >{{ pestana.nombre }}</a
-    >
-  }
-</nav>
 
 <main class="contenido">
   <router-outlet />

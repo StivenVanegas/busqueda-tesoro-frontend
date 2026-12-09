@@ -74,6 +74,13 @@ describe('TarjetaTwitch', () => {
     expect(tarjeta.querySelector('.detalle')?.textContent?.trim()).toBe('Minecraft');
   });
 
+  it('explica cómo entrar al servidor con las recompensas del canal', async () => {
+    const el = await abrirCon((req) => req.flush(offline));
+    expect(el.querySelector('a.twitch .recompensa')?.textContent).toContain(
+      'Accede al servidor canjeando las recompensas del canal',
+    );
+  });
+
   it('sin título ni juego muestra el enlace al canal', async () => {
     const el = await abrirCon((req) => req.flush({ ...offline, titulo: null, juego: null }));
     expect(el.querySelector('.resumen')).toBeNull();
