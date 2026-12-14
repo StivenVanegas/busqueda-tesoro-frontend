@@ -13,7 +13,7 @@ import { TwitchService } from '../../core/twitch.service';
   styleUrl: './tarjeta-twitch.scss',
 })
 export class TarjetaTwitch {
-  protected readonly consulta = toSignal(inject(TwitchService).estadoPeriodico(), {
+  protected readonly consulta = toSignal(inject(TwitchService).estadoAlAbrir(), {
     initialValue: CONSULTANDO as Consulta<EstadoTwitch>,
   });
 }

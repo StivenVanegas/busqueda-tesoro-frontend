@@ -11,7 +11,7 @@ import { ServidorService } from '../../core/servidor.service';
   styleUrl: './tarjeta-servidor.scss',
 })
 export class TarjetaServidor {
-  protected readonly consulta = toSignal(inject(ServidorService).estadoPeriodico(), {
+  protected readonly consulta = toSignal(inject(ServidorService).estadoAlAbrir(), {
     initialValue: CONSULTANDO as Consulta<EstadoServidor>,
   });
 }

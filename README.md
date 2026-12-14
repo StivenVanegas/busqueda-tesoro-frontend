@@ -15,7 +15,8 @@ npm run build                  # compila a dist/frontend
 
 En desarrollo, `proxy.conf.json` redirige `/api/**` a `http://localhost:8080`, así que
 el frontend llama a rutas relativas (`/api/...`) y no hay problemas de CORS.
-El encabezado tiene dos tarjetas que se actualizan cada minuto:
+El encabezado tiene dos tarjetas que se consultan al abrir la página y otra vez solo si el jugador
+vuelve a la pestaña después de 5 minutos (no se consultan sin parar, para ahorrar peticiones al backend):
 
 - **Servidor de Minecraft**, al estilo de la lista de multijugador: ícono, nombre, descripción con colores y jugadores conectados.
 - **Canal de Twitch**: foto, nombre, si está en vivo u offline, y el título y juego del stream (o del último stream si está offline). En vivo también muestra los espectadores. Lleva al canal.
@@ -33,10 +34,12 @@ El encabezado tiene dos tarjetas que se actualizan cada minuto:
 
 3. **`/ranking`** (pestaña *Ranking*, pública): top 10 de jugadores. Cada uno tiene un stepper con un
    paso por pista: los resueltos en verde y el siguiente resaltado. Si el jugador que mira la página
-   no está en el top, aparece al final con su puesto real. Se actualiza cada 30 s.
+   no está en el top, aparece al final con su puesto real. Se actualiza cada 30 s mientras la
+   pestaña está visible (oculta o minimizada no consulta).
 
 4. **`/penalizacion`** (pestaña *Penalización*, pública): jugadores penalizados ahora, con su
-   cuenta regresiva, y jugadores con al menos un error (p. ej. 2 / 3). Se actualiza cada 30 s.
+   cuenta regresiva, y jugadores con al menos un error (p. ej. 2 / 3). Se actualiza cada 30 s
+   mientras la pestaña está visible.
 
 5. **`/reglas`** (pestaña *Reglas*, pública): reglas del evento agrupadas por sección.
    Para cambiarlas, edita `src/app/pages/reglas/reglas.datos.ts`; la numeración es automática.
