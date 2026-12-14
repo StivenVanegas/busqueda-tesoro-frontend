@@ -174,3 +174,15 @@ button.enlace {
     color: #ff8a80;
   }
 }
+
+.ayuda {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--color-gris);
+  transition: color 0.15s ease;
+
+  &.alerta {
+    color: var(--color-oro);
+  }
+}

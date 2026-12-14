@@ -85,6 +85,37 @@ describe('Inicio', () => {
     expect(el.querySelector('.historial summary')?.textContent).toContain('(1)');
   });
 
+  it('solo deja escribir letras', async () => {
+    const fixture = await abrir(progreso());
+    const el = fixture.nativeElement as HTMLElement;
+    const input = el.querySelector<HTMLInputElement>('#palabraClave')!;
+    expect(el.querySelector('.ayuda.alerta')).toBeNull();
+
+    input.value = 'Dia 2man-te!ñ';
+    input.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+
+    expect(input.value).toBe('Diamanteñ');
+    expect(el.querySelector('.ayuda.alerta')).not.toBeNull();
+    expect(el.querySelector<HTMLButtonElement>('button[type=submit]')!.disabled).toBe(false);
+  });
+
+  it('envía el dispositivo y el jugador anterior para el registro de intentos', async () => {
+    const sesion = TestBed.inject(SesionService);
+    sesion.cerrar();
+    sesion.iniciar({ uuid: 'u-1', nombre: 'Steve' });
+    localStorage.setItem(
+      'busqueda-tesoro.jugador-anterior',
+      JSON.stringify({ uuid: 'u-9', nombre: 'Alex' }),
+    );
+    const fixture = await abrir(progreso());
+    await enviarPalabra(fixture, 'diamante');
+
+    const req = http.expectOne('/api/jugadores/u-1/palabras-clave');
+    expect(req.request.headers.get('X-Dispositivo')).toBe(sesion.dispositivo());
+    expect(req.request.headers.get('X-Jugador-Anterior')).toBe('u-9');
+  });
+
   it('muestra los intentos que quedan antes de la penalización', async () => {
     const el = (await abrir(progreso())).nativeElement as HTMLElement;
     expect(el.querySelector('.intentos')?.textContent).toContain('3 intentos antes');

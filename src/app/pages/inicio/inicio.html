@@ -56,9 +56,15 @@
             id="palabraClave"
             formControlName="palabraClave"
             autocomplete="off"
+            autocapitalize="off"
             spellcheck="false"
             maxlength="100"
+            aria-describedby="ayuda-palabra"
+            (input)="filtrarLetras($event)"
           />
+          <small id="ayuda-palabra" class="ayuda" [class.alerta]="soloLetrasAviso()">
+            Solo letras: sin números, espacios ni símbolos.
+          </small>
           <button type="submit" [disabled]="enviando() || formulario.invalid">
             {{ enviando() ? 'Comprobando…' : 'Desbloquear' }}
           </button>

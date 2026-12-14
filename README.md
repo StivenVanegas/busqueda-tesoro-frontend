@@ -26,7 +26,8 @@ El encabezado tiene dos tarjetas que se actualizan cada minuto:
    El jugador (UUID y nombre) queda guardado en el navegador (`localStorage`), así que no
    tiene que volver a escribirlo. No hay contraseñas: "No soy yo" permite cambiar de jugador.
 2. **`/`**: muestra la pista actual, el progreso (X / N pistas) y el campo para la siguiente
-   palabra clave. Las pistas anteriores quedan en un historial desplegable. Debajo del campo se
+   palabra clave. El campo solo acepta letras (con tildes y ñ): números, espacios y símbolos se
+   quitan al escribir o pegar. Las pistas anteriores quedan en un historial desplegable. Debajo del campo se
    ven los intentos que quedan antes de la penalización; si el jugador está penalizado, el campo
    se reemplaza por una cuenta regresiva y vuelve a aparecer cuando termina.
 

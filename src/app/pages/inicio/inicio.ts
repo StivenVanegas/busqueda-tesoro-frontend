@@ -10,6 +10,10 @@ import { formatearRestante, msHasta, relojPorSegundo } from '../../core/tiempo';
 
 type Aviso = { tipo: 'exito' | 'info' | 'error'; mensaje: string };
 
+/** Una palabra: letras del alfabeto latino, con tildes y ñ. Sin números, espacios ni símbolos. */
+const SOLO_LETRAS = /^[\p{Script=Latin}\p{M}]+$/u;
+const NO_LETRAS = /[^\p{Script=Latin}\p{M}]/gu;
+
 @Component({
   selector: 'app-inicio',
   imports: [ReactiveFormsModule, DatePipe],
@@ -27,8 +31,13 @@ export class Inicio implements OnInit {
   protected readonly aviso = signal<Aviso | null>(null);
 
   protected readonly formulario = inject(NonNullableFormBuilder).group({
-    palabraClave: ['', [Validators.required, Validators.maxLength(100)]],
+    palabraClave: [
+      '',
+      [Validators.required, Validators.maxLength(100), Validators.pattern(SOLO_LETRAS)],
+    ],
   });
+  /** true un momento después de quitar algo que no era una letra */
+  protected readonly soloLetrasAviso = signal(false);
 
   /** El último mensaje desbloqueado: la indicación que el jugador debe seguir ahora. */
   protected readonly pistaActual = computed(() => this.progreso()?.pistas.at(-1) ?? null);
@@ -133,6 +142,18 @@ export class Inicio implements OnInit {
         }
       },
     });
+  }
+
+  /** Quita al escribir (o pegar) todo lo que no sea una letra. */
+  protected filtrarLetras(evento: Event): void {
+    const input = evento.target as HTMLInputElement;
+    const limpio = input.value.replace(NO_LETRAS, '');
+    if (limpio !== input.value) {
+      this.formulario.controls.palabraClave.setValue(limpio);
+      this.soloLetrasAviso.set(true);
+    } else if (limpio) {
+      this.soloLetrasAviso.set(false);
+    }
   }
 
   protected cambiarJugador(): void {
