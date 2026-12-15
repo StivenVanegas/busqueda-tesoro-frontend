@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/frontend/browser",
+  "rewrites": [
+    {
+      "source": "/api/:ruta*",
+      "destination": "https://busqueda-tesoro-qt.onrender.com/api/:ruta*"
+    },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

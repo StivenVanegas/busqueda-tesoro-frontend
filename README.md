@@ -44,6 +44,17 @@ vuelve a la pestaña después de 5 minutos (no se consultan sin parar, para ahor
 5. **`/reglas`** (pestaña *Reglas*, pública): reglas del evento agrupadas por sección.
    Para cambiarlas, edita `src/app/pages/reglas/reglas.datos.ts`; la numeración es automática.
 
+## Desplegar en Vercel
+
+Publicado en <https://busqueda-tesoro-qt.vercel.app>. La configuración está en `vercel.json`:
+
+- compila con `npm run build` y publica `dist/frontend/browser`;
+- reenvía `/api/*` al backend en Render (lo mismo que hace `proxy.conf.json` en desarrollo), así el
+  navegador solo habla con Vercel y no hace falta CORS;
+- cualquier otra ruta sirve `index.html`, para que `/ranking` o `/reglas` funcionen al recargar.
+
+Si cambia la URL del backend en Render, actualízala en `vercel.json`.
+
 ## Estructura (`src/app`)
 
 - `core` – API del backend, sesión del jugador, guards de rutas, modelos, consultas periódicas y manejo de errores
