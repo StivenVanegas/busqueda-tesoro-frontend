@@ -22,8 +22,8 @@ export const SECCIONES_REGLAS: SeccionReglas[] = [
           'La página no tiene contraseñas y funciona por confianza: jugar con el nombre de otra persona es motivo de descalificación.',
       },
       {
-        titulo: 'La búsqueda es individual.',
-        texto: 'Cada jugador avanza por su cuenta.',
+        titulo: 'La búsqueda puede ser en grupo.',
+        texto: 'El premio se divide entre los participantes.',
       },
     ],
   },
@@ -40,12 +40,8 @@ export const SECCIONES_REGLAS: SeccionReglas[] = [
         texto: 'Al escribirlas no importan las mayúsculas ni las tildes.',
       },
       {
-        titulo: 'No compartas palabras clave ni mensajes.',
+        titulo: 'No compartas palabras clave ni mensajes en chats públicos.',
         texto: 'Ni en el chat del juego, ni en Discord, ni en el chat de Twitch.',
-      },
-      {
-        titulo: 'Si haces stream, oculta tu pantalla',
-        texto: 'mientras escribes una palabra clave o lees una pista.',
       },
     ],
   },
